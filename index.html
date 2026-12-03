@@ -694,7 +694,7 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);background:color-mix
           <h2>Let's build something <span class="grad">together.</span></h2>
           <p class="muted">I am looking for a team where I can build, learn and ship. Send a message or give me a call, and I will reply as soon as I can.</p>
           <div class="cta" style="margin-top:28px;margin-bottom:0">
-            <a class="btn primary magnetic" href="mailto:Sivaneswarankajarsan@gmail.com">Email me <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></a>
+            <a class="btn primary magnetic" id="emailBtn" href="mailto:Sivaneswarankajarsan@gmail.com">Email me <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg></a>
             <a class="btn ghost magnetic" href="https://github.com/kajansiva17" target="_blank" rel="noopener">GitHub</a>
           </div>
           <form class="msg" id="msgForm" novalidate>
@@ -806,7 +806,14 @@ footer{padding:34px 0 46px;border-top:1px solid var(--line);background:color-mix
     for(var i=0;i<t.length;i++){var s=document.createElement('span');s.className='ch';s.textContent=t[i];el.appendChild(s)}
   });
 
-    /* ---------- contact form -> Google Sheet (Apps Script) ---------- */
+      /* ---------- Email me: fall back to Gmail compose if no mail app opens ---------- */
+  var eb=document.getElementById('emailBtn');
+  if(eb)eb.addEventListener('click',function(){
+    var left=false,off=function(){left=true};
+    window.addEventListener('blur',off,{once:true});document.addEventListener('visibilitychange',off,{once:true});
+    setTimeout(function(){window.removeEventListener('blur',off);if(!left)window.open('https://mail.google.com/mail/?view=cm&fs=1&to=Sivaneswarankajarsan@gmail.com','_blank','noopener')},900);
+  });
+  /* ---------- contact form -> Google Sheet (Apps Script) ---------- */
   var SHEET_URL='https://script.google.com/macros/s/AKfycbyBX90i5EdlPV97zrOnAkKStnTvFROZA6BBTmW2ceADS8Qpm_MvxubYR1y6KnJ7IWRISA/exec'; /* paste your Apps Script Web app URL here */
   var mf=document.getElementById('msgForm');
   if(mf)mf.addEventListener('submit',function(e){
